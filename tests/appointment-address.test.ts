@@ -42,7 +42,7 @@ describe("appointment address links", () => {
     } as Appointment;
 
     const phone = getAppointmentTutorPhone(appointment);
-    expect(createTutorWhatsAppUrl(phone, "DALILA")).toContain(
+    expect(createTutorWhatsAppUrl(phone, "DALILA")).toBe(
       "https://wa.me/5585997725182",
     );
   });

@@ -29,7 +29,7 @@ export function normalizeBrazilianWhatsAppPhone(phone?: string | null) {
 
 export function createTutorWhatsAppUrl(
   phone?: string | null,
-  tutorName?: string,
+  _tutorName?: string,
 ) {
   const normalizedPhone = normalizeBrazilianWhatsAppPhone(phone);
 
@@ -37,11 +37,7 @@ export function createTutorWhatsAppUrl(
     return "";
   }
 
-  const firstName = tutorName?.trim().split(/\s+/)[0];
-  const greeting = firstName ? `Olá, ${firstName}!` : "Olá!";
-  const message = `${greeting} Aqui é da Pet Maia. Como podemos ajudar?`;
-
-  return `https://wa.me/${normalizedPhone}?text=${encodeURIComponent(message)}`;
+  return `https://wa.me/${normalizedPhone}`;
 }
 
 function formatAppointmentDate(value?: string) {

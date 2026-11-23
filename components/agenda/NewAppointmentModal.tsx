@@ -15,6 +15,7 @@ import {
   type AppointmentWithServiceNames,
   getLastCompletedAppointmentServices,
 } from "@/lib/appointment-repeat";
+import { getCurrentLocalDateTime } from "@/lib/local-date-time";
 import type {
   Appointment,
   AppointmentStatus,
@@ -234,8 +235,9 @@ export function NewAppointmentModal({
             ? appointment.servico.split(" + ").filter(Boolean)
             : [],
         );
-        setData(appointment?.data || "");
-        setHora(appointment?.hora || "");
+        const currentDateTime = getCurrentLocalDateTime();
+        setData(appointment?.data || currentDateTime.date);
+        setHora(appointment?.hora?.slice(0, 5) || currentDateTime.time);
         setStatus(appointment?.status || "Agendado");
         setObservacao(
           editingWalkIn

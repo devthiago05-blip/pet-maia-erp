@@ -22,6 +22,7 @@ import {
   getAppointmentTutorDisplayName,
   isWalkInAppointment,
 } from "@/lib/appointment-observation";
+import { buildPreviousServicePriceMap } from "@/lib/appointment-pricing";
 import { createAppointmentConfirmationWhatsAppUrl } from "@/lib/whatsapp";
 import {
   completeAppointment,
@@ -62,7 +63,6 @@ import type {
   NewAppointmentInput,
   NewGroomingPlanUsageInput,
   Pet,
-  PreviousAppointmentService,
   Service,
   Tutor,
 } from "@/types/domain";
@@ -136,46 +136,6 @@ function getDateRangeLabel(startDate: string, endDate: string) {
   }
 
   return formatDateLabel(startDate || endDate || getTodayDateString());
-}
-
-function buildPreviousServicePriceMap(rows: PreviousAppointmentService[]) {
-  const sortedRows = [...rows].sort((first, second) => {
-    const firstAppointment = first.appointments;
-    const secondAppointment = second.appointments;
-    const dateComparison = (secondAppointment?.data || "").localeCompare(
-      firstAppointment?.data || "",
-    );
-
-    if (dateComparison !== 0) {
-      return dateComparison;
-    }
-
-    const timeComparison = (secondAppointment?.hora || "").localeCompare(
-      firstAppointment?.hora || "",
-    );
-
-    if (timeComparison !== 0) {
-      return timeComparison;
-    }
-
-    return second.id - first.id;
-  });
-  const prices: Record<string, number> = {};
-
-  for (const row of sortedRows) {
-    const key = normalizeText(row.service_name);
-    const price = Number(row.price || 0);
-
-    if (!key || prices[key] !== undefined || !Number.isFinite(price)) {
-      continue;
-    }
-
-    if (price > 0) {
-      prices[key] = price;
-    }
-  }
-
-  return prices;
 }
 
 function extractReceiptObservations(description?: string, petName?: string) {
